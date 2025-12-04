@@ -37,34 +37,85 @@ KostHub berfungsi sebagai platform digital yang menghubungkan pencari kost denga
 
 ## 🗂️ Sumber Data
 
-1. Titik kost di Google Maps
-2. Informasi kost di Facebook
+1. Titik koordinat kost diperoleh dari Google Maps  
+2. Informasi harga, fasilitas, dan kontak diambil dari grup Facebook Kost  
 
-## 📸 Tangkapan Layar Aplikasi
+---
 
-### 🏠 Halaman Beranda
-![Home Screen](assets/images/home1.jpg)
-![Home Screen](assets/images/home2.jpg)
-![Home Screen](assets/images/home3.jpg)
+# 📸 Tangkapan Layar Aplikasi
 
-### 📄 Tentang KostHub
-![About Screen](assets/images/tentang1.jpg)
-![About Screen](assets/images/tentang2.jpg)
+## 🏠 Halaman Beranda
+<div style="display: flex; gap: 10px;">
+  <img src="assets/images/home1.jpg" width="30%" />
+  <img src="assets/images/home2.jpg" width="30%" />
+  <img src="assets/images/home3.jpg" width="30%" />
+</div>
 
-### 📄 Detail Kost
-![Detail Screen](assets/images/detail1.jpg)
+---
 
-### 🗺️ Tampilan Peta Kost
-![Map Screen](assets/images/maps.jpg)
+## 📄 Tentang KostHub
+<div style="display: flex; gap: 10px;">
+  <img src="assets/images/tentang1.jpg" width="30%" />
+  <img src="assets/images/tentang2.jpg" width="30%" />
+</div>
 
-### 📝 Form Input Kost
-![Form Input Screen](assets/images/input1.jpg)
-![Form Input Screen](assets/images/input2.jpg)
-![Form Input Screen](assets/images/input3.jpg)
+---
 
-### 📝 Form Input Kost
-![Form Edit Screen](assets/images/edit1.jpg)
-![Form Edit Screen](assets/images/edit2.jpg)
-![Form Edit Screen](assets/images/edit3.jpg)
+## 📄 Detail Kost
+<div style="display: flex; gap: 10px;">
+  <img src="assets/images/detail1.jpg" width="30%" />
+</div>
 
+---
 
+## 🗺️ Tampilan Peta Kost
+<div style="display: flex; gap: 10px;">
+  <img src="assets/images/maps.jpg" width="30%" />
+</div>
+
+---
+
+## 📝 Form Input Kost
+<div style="display: flex; gap: 10px;">
+  <img src="assets/images/input1.jpg" width="30%" />
+  <img src="assets/images/input2.jpg" width="30%" />
+  <img src="assets/images/input3.jpg" width="30%" />
+</div>
+
+---
+
+## 📝 Form Edit Kost
+<div style="display: flex; gap: 10px;">
+  <img src="assets/images/edit1.jpg" width="30%" />
+  <img src="assets/images/edit2.jpg" width="30%" />
+  <img src="assets/images/edit3.jpg" width="30%" />
+</div>
+
+---
+
+# 🎯 Status Pengembangan
+
+Fitur yang sudah tersedia:
+- Pencarian kost  
+- Input & edit data  
+- Hapus kost  
+- Tampilkan peta (Leaflet & Google Maps)  
+- Filter kost berdasarkan kategori  
+- Detail kost  
+
+---
+
+# 📦 Cara Install & Menjalankan
+
+```bash
+# Clone repository
+git clone https://github.com/username/KostHub.git
+
+# Masuk folder project
+cd KostHub
+
+# Install dependencies
+npm install
+
+# Jalankan aplikasi
+npx expo start
