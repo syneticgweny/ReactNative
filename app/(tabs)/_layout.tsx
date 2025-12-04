@@ -19,15 +19,30 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'Beranda',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Explore',
+          title: 'Tentang',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+        }}
+      />
+      
+      <Tabs.Screen
+        name="lokasi"
+        options={{
+          title: 'Kost',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="data.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="mapwebview"
+        options={{
+          title: 'Peta',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="map.fill" color={color} />,
         }}
       />
     </Tabs>

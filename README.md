@@ -1,50 +1,70 @@
-# Welcome to your Expo app 👋
+# 🏡 KostHub — Aplikasi Pencarian & Manajemen Kost
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+KostHub adalah aplikasi mobile berbasis React Native yang dirancang untuk mempermudah pencarian dan pengelolaan kost di Indonesia. Aplikasi ini menyediakan fitur pencarian kost, input/edit data kost, serta visualisasi lokasi kost dalam peta interaktif menggunakan Leaflet dan Google Maps. Data kost tersimpan secara real-time menggunakan Firebase Realtime Database.
 
-## Get started
+---
 
-1. Install dependencies
+## 📌 Deskripsi Produk
 
-   ```bash
-   npm install
-   ```
+KostHub berfungsi sebagai platform digital yang menghubungkan pencari kost dengan pemilik kost. Pengguna dapat mencari kost berdasarkan lokasi, jenis, harga, dan fasilitas. Pemilik kost dapat menambah, mengedit, dan menghapus data kapan saja. Aplikasi ini menampilkan lokasi melalui peta interaktif sehingga memudahkan pengguna menemukan titik kost secara akurat.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🧩 Komponen Pembangun Produk
 
-In the output, you'll find options to open the app in a
+### **1. Frontend**
+- React Native (Expo)
+- TypeScript
+- React Navigation
+- React Native Maps (Google Maps)
+- WebView (Leaflet Map)
+- Reusable UI Components
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### **2. Backend**
+- Firebase Realtime Database
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### **3. Peta & Visualisasi**
+- Leaflet.js (via WebView)
+- react-native-maps
 
-## Get a fresh project
+### **4. Arsitektur**
+- 3-Layer Architecture  
+  - Presentation Layer  
+  - Business Logic Layer  
+  - Data Layer  
 
-When you're ready, run:
+---
 
-```bash
-npm run reset-project
-```
+## 🗂️ Sumber Data
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+1. Titik kost di Google Maps
+2. Informasi kost di Facebook
 
-## Learn more
+## 📸 Tangkapan Layar Aplikasi
 
-To learn more about developing your project with Expo, look at the following resources:
+### 🏠 Halaman Beranda
+![Home Screen](assets/images/home1.jpg)
+![Home Screen](assets/images/home2.jpg)
+![Home Screen](assets/images/home3.jpg)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 📄 Tentang KostHub
+![About Screen](assets/images/tentang1.jpg)
+![About Screen](assets/images/tentang2.jpg)
 
-## Join the community
+### 📄 Detail Kost
+![Detail Screen](assets/images/detail1.jpg)
 
-Join our community of developers creating universal apps.
+### 🗺️ Tampilan Peta Kost
+![Map Screen](assets/images/maps.jpg)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 📝 Form Input Kost
+![Form Input Screen](assets/images/input1.jpg)
+![Form Input Screen](assets/images/input2.jpg)
+![Form Input Screen](assets/images/input3.jpg)
+
+### 📝 Form Input Kost
+![Form Edit Screen](assets/images/edit1.jpg)
+![Form Edit Screen](assets/images/edit2.jpg)
+![Form Edit Screen](assets/images/edit3.jpg)
+
+

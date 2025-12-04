@@ -1,0 +1,63 @@
+import React from 'react';
+import { StyleSheet, TextInput, Text, Button, View } from 'react-native';
+import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
+import { Stack } from 'expo-router';
+
+const TextInputExample = () => {
+    const [text, onChangeText] = React.useState('Useless Text');
+    const [number, onChangeNumber] = React.useState('');
+
+    return (
+        <SafeAreaProvider>
+            <SafeAreaView>
+                <Stack.Screen options={{ title: 'Form Input' }} />
+                <Text style={styles.inputTittle}>Nama</Text>
+                <TextInput
+                    style={styles.input}
+                    onChangeText={onChangeText}
+                    placeholder='Nama'
+                />
+                <Text style={styles.inputTittle}>NIM</Text>
+                <TextInput
+                    style={styles.input}
+                    onChangeText={onChangeNumber}
+                    placeholder="Nomor Induk Mahasiswa"
+                    keyboardType="numeric"
+                />
+                <Text style={styles.inputTittle}>Kelas</Text>
+                <TextInput
+                    style={styles.input}
+                    onChangeText={onChangeText}
+                    placeholder='Kelas'
+                />
+                <View style={styles.button}>
+                    <Button
+                        title="Save"
+                    />
+                </View>
+            </SafeAreaView>
+        </SafeAreaProvider>
+    );
+};
+
+const styles = StyleSheet.create({
+    input: {
+        height: 40,
+        margin: 12,
+        borderWidth: 1,
+        padding: 10,
+        borderRadius: 5,
+    },
+    inputTittle: {
+        fontSize: 16,
+        marginLeft: 12,
+        marginTop: 12,
+        fontWeight: '600',
+    },
+    button: {
+        margin: 12,
+        borderRadius: 5,
+    },
+});
+
+export default TextInputExample;

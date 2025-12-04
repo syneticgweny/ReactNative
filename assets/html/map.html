@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>KostHub - Interactive Map</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #map {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Custom Marker Icons */
+        .custom-marker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border: 3px solid white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .custom-marker:hover {
+            transform: rotate(-45deg) scale(1.15);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .custom-marker i {
+            transform: rotate(45deg);
+            color: white;
+            font-size: 18px;
+        }
+
+        /* Popup Modern Card */
+        .leaflet-popup-content-wrapper {
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .leaflet-popup-content {
+            margin: 0;
+            width: 240px !important;
+        }
+
+        .popup-card {
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .popup-header {
+            padding: 12px;
+            color: white;
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .popup-header.putra {
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+        }
+
+        .popup-header.putri {
+            background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%);
+        }
+
+        .popup-header.campur {
+            background: linear-gradient(135deg, #9C27B0 0%, #6A1B9A 100%);
+        }
+
+        .popup-header.eksklusif {
+            background: linear-gradient(135deg, #FF6B35 0%, #F44336 100%);
+        }
+
+        .popup-header.harian {
+            background: linear-gradient(135deg, #00C853 0%, #00897B 100%);
+        }
+
+        .popup-category-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .popup-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .popup-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .popup-rating i {
+            color: #FFD700;
+        }
+
+        .popup-body {
+            padding: 12px;
+            background: white;
+        }
+
+        .popup-row {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .popup-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .popup-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .popup-icon.price {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .popup-icon.detail {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .popup-icon.contact {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .popup-icon.location {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .popup-icon.availability {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .popup-content {
+            flex: 1;
+        }
+
+        .popup-label {
+            font-weight: 600;
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .popup-value {
+            font-size: 12px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .popup-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .popup-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .popup-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .popup-btn.edit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .popup-btn.delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .popup-btn.edit:hover {
+            background: #1976D2;
+        }
+
+        .popup-btn.delete:hover {
+            background: #d32f2f;
+        }
+
+        .availability-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .availability-badge.tersedia {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .availability-badge.penuh {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        /* Legend */
+        .map-legend {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .legend-title {
+            font-weight: 700;
+            font-size: 11px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-marker {
+            width: 20px;
+            height: 20px;
+            border-radius: 50% 50% 50% 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .legend-marker i {
+            color: white;
+            font-size: 9px;
+            transform: rotate(45deg);
+        }
+
+        .legend-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <!-- Legend -->
+    <div class="map-legend">
+        <div class="legend-title">📍 Kategori Kost</div>
+        <div class="legend-item">
+            <div class="legend-marker" style="background: #2196F3; transform: rotate(-45deg);">
+                <i class="fas fa-male" style="transform: rotate(45deg);"></i>
+            </div>
+            <span class="legend-label">Putra</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-marker" style="background: #E91E63; transform: rotate(-45deg);">
+                <i class="fas fa-female" style="transform: rotate(45deg);"></i>
+            </div>
+            <span class="legend-label">Putri</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-marker" style="background: #9C27B0; transform: rotate(-45deg);">
+                <i class="fas fa-users" style="transform: rotate(45deg);"></i>
+            </div>
+            <span class="legend-label">Campur</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-marker" style="background: #FF6B35; transform: rotate(-45deg);">
+                <i class="fas fa-star" style="transform: rotate(45deg);"></i>
+            </div>
+            <span class="legend-label">Eksklusif</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-marker" style="background: #00C853; transform: rotate(-45deg);">
+                <i class="fas fa-clock" style="transform: rotate(45deg);"></i>
+            </div>
+            <span class="legend-label">Harian</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBiJllhgiUSXVNB41Cm7IrtnoTuIa1VCSU",
+            authDomain: "reactnative-725a2.firebaseapp.com",
+            databaseURL: "https://reactnative-725a2-default-rtdb.firebaseio.com",
+            projectId: "reactnative-725a2",
+            storageBucket: "reactnative-725a2.firebasestorage.app",
+            messagingSenderId: "602709503417",
+            appId: "1:602709503417:web:b4601b78164038c5aada68"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Leaflet Map
+        const map = L.map('map').setView([-7.7956, 110.3695], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap Contributors'
+        }).addTo(map);
+
+        const pointsRef = database.ref("/points");
+        const markers = {};
+
+        // Category config
+        const categoryConfig = {
+            putra: {
+                color: '#2196F3',
+                icon: 'fa-male',
+                label: 'Putra'
+            },
+            putri: {
+                color: '#E91E63',
+                icon: 'fa-female',
+                label: 'Putri'
+            },
+            campur: {
+                color: '#9C27B0',
+                icon: 'fa-users',
+                label: 'Campur'
+            },
+            eksklusif: {
+                color: '#FF6B35',
+                icon: 'fa-star',
+                label: 'Eksklusif'
+            },
+            harian: {
+                color: '#00C853',
+                icon: 'fa-clock',
+                label: 'Harian'
+            }
+        };
+
+        // Load points from Firebase
+        pointsRef.on('value', (snapshot) => {
+            // Clear existing markers
+            Object.values(markers).forEach(marker => map.removeLayer(marker));
+            Object.keys(markers).forEach(key => delete markers[key]);
+
+            const data = snapshot.val();
+            if (!data) return;
+
+            Object.keys(data).forEach((key) => {
+                const point = data[key];
+
+                if (point.coordinates) {
+                    const coords = point.coordinates.split(",").map(parseFloat);
+                    
+                    // Get category config
+                    const kategori = (point.kategori || 'campur').toString().toLowerCase();
+                    const config = categoryConfig[kategori] || categoryConfig.campur;
+
+                    // Create custom marker icon
+                    const markerIcon = L.divIcon({
+                        className: 'custom-div-icon',
+                        html: `
+                            <div class="custom-marker" style="background: ${config.color}">
+                                <i class="fas ${config.icon}"></i>
+                            </div>
+                        `,
+                        iconSize: [40, 40],
+                        iconAnchor: [20, 40],
+                        popupAnchor: [0, -40]
+                    });
+
+                    const marker = L.marker(coords, { icon: markerIcon }).addTo(map);
+
+                    // Build popup
+                    const priceText = point.harga 
+                        ? 'Rp ' + Number(point.harga).toLocaleString('id-ID')
+                        : 'Hubungi untuk info harga';
+                    
+                    const rating = point.rating || (4.0 + Math.random()).toFixed(1);
+                    
+                    const availabilityClass = (point.ketersediaan || '').toLowerCase() === 'tersedia' 
+                        ? 'tersedia' 
+                        : 'penuh';
+                    const availabilityText = availabilityClass === 'tersedia' 
+                        ? '✅ Tersedia' 
+                        : '🚫 Penuh';
+
+                    const popupHTML = `
+                        <div class="popup-card">
+                            <div class="popup-header ${kategori}">
+                                <div class="popup-category-badge">
+                                    <i class="fas ${config.icon}"></i> ${config.label}
+                                </div>
+                                <div class="popup-title">${point.name || "Kost Tanpa Nama"}</div>
+                                <div class="popup-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>${rating}</span>
+                                </div>
+                            </div>
+
+                            <div class="popup-body">
+                                <div class="popup-row">
+                                    <div class="popup-icon price">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <div class="popup-content">
+                                        <div class="popup-label">Harga per Bulan</div>
+                                        <div class="popup-price">${priceText}</div>
+                                    </div>
+                                </div>
+
+                                <div class="popup-row">
+                                    <div class="popup-icon availability">
+                                        <i class="fas fa-door-open"></i>
+                                    </div>
+                                    <div class="popup-content">
+                                        <div class="popup-label">Ketersediaan</div>
+                                        <div class="popup-value">
+                                            <span class="availability-badge ${availabilityClass}">
+                                                ${availabilityText}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                ${point.detail ? `
+                                <div class="popup-row">
+                                    <div class="popup-icon detail">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="popup-content">
+                                        <div class="popup-label">Fasilitas</div>
+                                        <div class="popup-value">${point.detail}</div>
+                                    </div>
+                                </div>
+                                ` : ''}
+
+                                ${point.alamat ? `
+                                <div class="popup-row">
+                                    <div class="popup-icon location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="popup-content">
+                                        <div class="popup-label">Alamat</div>
+                                        <div class="popup-value">${point.alamat}</div>
+                                    </div>
+                                </div>
+                                ` : ''}
+
+                                ${point.nomor ? `
+                                <div class="popup-row">
+                                    <div class="popup-icon contact">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div class="popup-content">
+                                        <div class="popup-label">Kontak</div>
+                                        <div class="popup-value">${point.nomor}</div>
+                                    </div>
+                                </div>
+                                ` : ''}
+
+                                <div class="popup-actions">
+                                    <button class="popup-btn edit" onclick="editPoint('${key}')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="popup-btn delete" onclick="deletePoint('${key}')">
+                                        <i class="fas fa-trash"></i> Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    marker.bindPopup(popupHTML, {
+                        maxWidth: 240,
+                        className: 'custom-popup'
+                    });
+
+                    markers[key] = marker;
+                }
+            });
+        });
+
+        // Edit Function
+        function editPoint(key) {
+            alert('Edit functionality - ID: ' + key);
+            // Implement edit navigation here
+        }
+
+        // Delete Function
+        function deletePoint(key) {
+            if (confirm("🗑️ Apakah Anda yakin ingin menghapus data kost ini?")) {
+                pointsRef.child(key).remove()
+                    .then(() => {
+                        alert('✅ Data berhasil dihapus!');
+                    })
+                    .catch((error) => {
+                        alert('❌ Gagal menghapus data: ' + error.message);
+                    });
+            }
+        }
+    </script>
+
+</body>
+</html>
